@@ -16,9 +16,10 @@ services:
       retries: 10
 
   url-shortener:
-    build: 
-      context: .
-      dockerfile: Dockerfile.inefficient
+#    build: 
+#      context: .
+#      dockerfile: Dockerfile.inefficient
+    image: ghcr.io/dahi579/docker-exercise:inefficient
     restart: unless-stopped
     depends_on:
       db:
