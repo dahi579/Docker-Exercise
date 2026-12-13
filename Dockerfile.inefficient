@@ -1,0 +1,15 @@
+FROM mcr.microsoft.com/dotnet/sdk:10.0
+
+WORKDIR /app
+
+COPY . .
+
+RUN dotnet restore UrlShortener.csproj
+RUN dotnet build UrlShortener.csproj -c Debug
+RUN dotnet publish UrlShortener.csproj -c Debug -o /app/out
+
+EXPOSE 8080
+
+
+WORKDIR /app/out
+ENTRYPOINT ["dotnet", "UrlShortener.dll"]
